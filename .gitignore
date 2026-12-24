@@ -1,0 +1,7 @@
+.env
+log/
+node_modules/
+/reservas-igreja
+/servidor
+.DS_Store
+/reservas-igreja.exe

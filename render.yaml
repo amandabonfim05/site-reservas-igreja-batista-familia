@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: reservas-igreja
+    runtime: go
+    plan: free
+    region: virginia
+    buildCommand: go build -o servidor .
+    startCommand: ./servidor
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: EMAIL_REMETENTE
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false

@@ -1,0 +1,25 @@
+services:
+  banco:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: igreja
+      POSTGRES_PASSWORD: igreja
+      POSTGRES_DB: igreja
+    volumes: [banco:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U igreja"]
+      interval: 3s
+      retries: 20
+  site:
+    build: .
+    depends_on:
+      banco: { condition: service_healthy }
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://igreja:igreja@banco:5432/igreja?sslmode=disable
+      PASTA_LOG: /dados/log
+    ports: ["8080:8080"]
+    volumes: ["log:/dados/log"]
+volumes:
+  banco:
+  log:

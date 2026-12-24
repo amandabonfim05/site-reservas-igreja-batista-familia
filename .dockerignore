@@ -1,0 +1,4 @@
+.env
+.git
+log
+web/node_modules
