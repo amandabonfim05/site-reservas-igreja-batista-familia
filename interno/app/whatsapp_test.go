@@ -1,6 +1,8 @@
 package app
 
 import (
+	"encoding/json"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -9,46 +11,63 @@ import (
 )
 
 func TestZap(t *testing.T) {
-	l, err := LerZaps(" +55 71 99999-1111:abc , 5571888882222:def ")
-	if err != nil || len(l) != 2 || l[0] != (Zap{"+5571999991111", "abc"}) || l[1] != (Zap{"+5571888882222", "def"}) {
-		t.Fatal(l, err)
+	z, err := LerZap("segredo", "123", "pedido_para_aprovar", " +55 71 99999-1111, 5571888882222 ")
+	if err != nil || len(z.Admins) != 2 || z.Admins[0] != "5571999991111" || z.Admins[1] != "5571888882222" {
+		t.Fatal(z, err)
 	}
-	if l, err := LerZaps(""); err != nil || l != nil {
-		t.Fatal(l, err)
+	if z, err := LerZap("", "", "pedido_para_aprovar", ""); err != nil || z.Admins != nil {
+		t.Fatal(z, err)
 	}
-	if _, err := LerZaps("+5571999991111"); err == nil {
-		t.Fatal("aceitou número sem chave")
+	if z, err := LerZap("segredo", "", "m", "5571999991111"); err == nil || z.Admins != nil {
+		t.Fatal("aceitou configuração pela metade")
+	}
+	if _, err := LerZap("segredo", "123", "m", "71999991111"); err == nil {
+		t.Fatal("aceitou número sem 55")
 	}
 
-	recebido := make(chan string, 1)
+	recebido := make(chan string, 2)
 	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		q := r.URL.Query()
-		if q.Get("apikey") != "abc" {
-			w.WriteHeader(203)
+		if r.Header.Get("Authorization") != "Bearer segredo" || r.URL.Path != "/123/messages" || r.Method != "POST" {
+			http.Error(w, `{"error":{"message":"token inválido"}}`, 401)
 			return
 		}
-		recebido <- q.Get("phone") + " " + q.Get("text")
+		b, _ := io.ReadAll(r.Body)
+		recebido <- string(b)
 	}))
-	antes := enderecoZap
-	enderecoZap = s.URL
-	defer func() { enderecoZap = antes }()
+	defer s.Close()
+	antes := enderecoMeta
+	enderecoMeta = s.URL + "/"
+	defer func() { enderecoMeta = antes }()
 
 	expira := time.Date(2026, 12, 31, 15, 0, 0, 0, time.UTC)
-	a := &App{Opcoes: Opcoes{URL: "https://igreja.teste", Zaps: l[:1]}, fuso: time.UTC}
+	z.Admins = z.Admins[:1]
+	a := &App{Opcoes: Opcoes{Zap: z}, fuso: time.UTC}
 	a.avisarZaps(Pedido{Nome: "Maria Teste", Email: "maria@teste.com", ExpiraEm: &expira})
 	select {
 	case m := <-recebido:
-		if !strings.HasPrefix(m, "+5571999991111 ") || !strings.Contains(m, "31/12/2026 às 15:00: https://igreja.teste/administracao") || strings.Contains(strings.ToLower(m), "maria") {
+		var d struct {
+			To, Type string
+			Template struct {
+				Name       string
+				Language   struct{ Code string }
+				Components []struct {
+					Type       string
+					Parameters []struct{ Type, Text string }
+				}
+			}
+		}
+		if err := json.Unmarshal([]byte(m), &d); err != nil {
+			t.Fatal(err)
+		}
+		if d.To != "5571999991111" || d.Type != "template" || d.Template.Name != "pedido_para_aprovar" || d.Template.Language.Code != "pt_BR" ||
+			d.Template.Components[0].Parameters[0].Text != "31/12/2026 às 15:00" || strings.Contains(strings.ToLower(m), "maria") {
 			t.Fatal(m)
 		}
 	case <-time.After(5 * time.Second):
 		t.Fatal("o aviso não chegou")
 	}
-	if err := l[1].mandar("oi"); err == nil {
-		t.Fatal("não percebeu a recusa")
-	}
-	s.Close()
-	if err := l[1].mandar("oi"); err == nil || strings.Contains(err.Error(), "def") {
-		t.Fatal("erro ausente ou com a chave exposta:", err)
+	z.Token = "outro"
+	if err := z.mandar("5571999991111", "hoje"); err == nil || !strings.Contains(err.Error(), "token inválido") || strings.Contains(err.Error(), "outro") {
+		t.Fatal(err)
 	}
 }

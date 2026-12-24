@@ -60,7 +60,8 @@ go run . convite SEU-EMAIL
 | `URL_PUBLICA` | Endereço do site nos links dos e-mails. No Render, é descoberto sozinho. |
 | `PORT` | Porta do servidor. O padrão é 8080. |
 | `BREVO_API_KEY`, `EMAIL_REMETENTE` | Envio pela API do Brevo. |
-| `CALLMEBOT_ADMINS` | Opcional. Avisa os administradores por WhatsApp quando há pedido para aprovar. Formato: `+5571999999999:chave`, com vírgula entre um e outro. |
+| `META_WHATSAPP_TOKEN`, `META_WHATSAPP_NUMERO_ID`, `META_WHATSAPP_ADMINS` | Opcional. Avisa os administradores pelo WhatsApp (API oficial da Meta) quando há pedido para aprovar. Os números levam 55 e DDD, com vírgula entre um e outro. |
+| `META_WHATSAPP_MODELO` | Nome do modelo aprovado na Meta, em português (pt_BR) e com uma variável, o prazo. Padrão: `pedido_para_aprovar`. |
 | `SMTP_*` | Envio por SMTP, como o Gmail. |
 | `ATRAS_DE_PROXY` | Use `1` só com Nginx, Caddy ou balanceador na frente. |
 

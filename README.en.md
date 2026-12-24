@@ -60,7 +60,8 @@ go run . convite YOUR-EMAIL
 | `URL_PUBLICA` | Site address used in email links. Detected automatically on Render. |
 | `PORT` | Server port. Defaults to 8080. |
 | `BREVO_API_KEY`, `EMAIL_REMETENTE` | Sending through the Brevo API. |
-| `CALLMEBOT_ADMINS` | Optional. Sends admins a WhatsApp message when a request needs approval. Format: `+5571999999999:key`, separated by commas. |
+| `META_WHATSAPP_TOKEN`, `META_WHATSAPP_NUMERO_ID`, `META_WHATSAPP_ADMINS` | Optional. Sends admins a WhatsApp message (official Meta API) when a request needs approval. Numbers include the country code, separated by commas. |
+| `META_WHATSAPP_MODELO` | Name of the template approved by Meta, in Brazilian Portuguese (pt_BR), with one variable, the deadline. Default: `pedido_para_aprovar`. |
 | `SMTP_*` | Sending through SMTP, such as Gmail. |
 | `ATRAS_DE_PROXY` | Set to `1` only behind Nginx, Caddy or a load balancer. |
 

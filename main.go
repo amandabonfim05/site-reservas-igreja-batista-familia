@@ -45,13 +45,13 @@ func rodar() error {
 	db.SetMaxOpenConns(10)
 	db.SetConnMaxIdleTime(5 * time.Minute)
 
-	zaps, err := app.LerZaps(os.Getenv("CALLMEBOT_ADMINS"))
+	zap, err := app.LerZap(os.Getenv("META_WHATSAPP_TOKEN"), os.Getenv("META_WHATSAPP_NUMERO_ID"), env("META_WHATSAPP_MODELO", "pedido_para_aprovar"), os.Getenv("META_WHATSAPP_ADMINS"))
 	if err != nil {
 		log.Println("Avisos por WhatsApp com problema:", err)
 	}
 	a, err := app.Novo(app.Opcoes{
-		Zaps: zaps,
-		DB:   db, Site: web.Site(),
+		Zap: zap,
+		DB:  db, Site: web.Site(),
 		URL:        env("URL_PUBLICA", env("RENDER_EXTERNAL_URL", "http://localhost:8080")),
 		AdminEmail: os.Getenv("ADMIN_EMAIL"),
 		PastaLog:   env("PASTA_LOG", "log"),
