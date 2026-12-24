@@ -60,6 +60,7 @@ go run . convite SEU-EMAIL
 | `URL_PUBLICA` | Endereço do site nos links dos e-mails. No Render, é descoberto sozinho. |
 | `PORT` | Porta do servidor. O padrão é 8080. |
 | `BREVO_API_KEY`, `EMAIL_REMETENTE` | Envio pela API do Brevo. |
+| `CALLMEBOT_ADMINS` | Opcional. Avisa os administradores por WhatsApp quando há pedido para aprovar. Formato: `+5571999999999:chave`, com vírgula entre um e outro. |
 | `SMTP_*` | Envio por SMTP, como o Gmail. |
 | `ATRAS_DE_PROXY` | Use `1` só com Nginx, Caddy ou balanceador na frente. |
 

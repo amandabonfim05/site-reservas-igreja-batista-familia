@@ -45,8 +45,13 @@ func rodar() error {
 	db.SetMaxOpenConns(10)
 	db.SetConnMaxIdleTime(5 * time.Minute)
 
+	zaps, err := app.LerZaps(os.Getenv("CALLMEBOT_ADMINS"))
+	if err != nil {
+		log.Println("Avisos por WhatsApp com problema:", err)
+	}
 	a, err := app.Novo(app.Opcoes{
-		DB: db, Site: web.Site(),
+		Zaps: zaps,
+		DB:   db, Site: web.Site(),
 		URL:        env("URL_PUBLICA", env("RENDER_EXTERNAL_URL", "http://localhost:8080")),
 		AdminEmail: os.Getenv("ADMIN_EMAIL"),
 		PastaLog:   env("PASTA_LOG", "log"),

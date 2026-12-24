@@ -75,11 +75,11 @@ nav a.active { background: var(--gradiente); color: #fff; box-shadow: 0 10px 15p
 .icone:hover { background: var(--linha); }
 .numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .numero, .mini, .quadro { background: #fff; border-radius: 20px; color: inherit; text-decoration: none; }
-.numero { display: grid; grid-template-columns: 1fr auto; align-items: end; padding: 24px; box-shadow: var(--sombra-alta); }
+.numero { display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 12px; padding: 24px; box-shadow: var(--sombra-alta); }
 .numero > * { grid-column: 1 / -1; }
 .numero h2 { margin-top: 16px; font-size: 14px; font-weight: 400; color: var(--texto2); }
 .numero b { grid-column: 1; font-size: 36px; font-weight: 400; line-height: 1.25; }
-.numero small { grid-column: 2; font-size: 14px; padding-bottom: 6px; }
+.numero small { grid-column: 2; font-size: 14px; padding-bottom: 6px; text-align: right; }
 .simbolo { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; color: #fff; box-shadow: var(--sombra); }
 .simbolo.azul { background: var(--gradiente); }
 .simbolo.grafite { background: linear-gradient(135deg, #2d2d2d, #505050); }

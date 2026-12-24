@@ -30,6 +30,7 @@ type Opcoes struct {
 	AdminEmail string
 	PastaLog   string
 	Email      EmailConfig
+	Zaps       []Zap
 	ConfiaIP   bool
 	NoRender   bool
 	TempoVez   time.Duration

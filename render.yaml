@@ -16,3 +16,5 @@ services:
         sync: false
       - key: ADMIN_EMAIL
         sync: false
+      - key: CALLMEBOT_ADMINS
+        sync: false

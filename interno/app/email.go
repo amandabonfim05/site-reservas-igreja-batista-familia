@@ -175,6 +175,7 @@ func (a *App) montarAviso(p Pedido, evento, extra string) (assunto, texto string
 }
 
 func (a *App) avisarAdmins(p Pedido) {
+	a.avisarZaps(p)
 	linhas, err := a.DB.Query(`SELECT email FROM admins`)
 	if err != nil {
 		a.log.Registrar("ERRO", codigoCurto(), "aviso aos administradores", err.Error())
